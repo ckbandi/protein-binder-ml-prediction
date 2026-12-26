@@ -1,4 +1,4 @@
-# Protein binder prediction using machine learning
+# Protein binder prediction using machine learning: A synthetic data study
 
 A reproducible classical machine learning proof-of-concept for prioritizing protein binders using simulated sequence- and structure-derived features.
 
@@ -20,7 +20,7 @@ This project uses 2,000 synthetic protein profiles with seven descriptors: lengt
 
 ## Exploratory data analysis and feature engineering
 
-The relationship between individual protein descriptors and binding outcomes was examined using binned binding rates. Net charge exhibited a nonlinear relationship with binding, motivating the introduction of squared net charge as an additional input feature.
+The relationship between individual protein descriptors and binding outcomes was examined using binned binding rates. Binned binding rates recovered the nonlinear net charge relationship intentionally introduced during data simulation, demonstrating how exploratory data analysis can guide feature engineering.
 
 ![Training-set feature relationships](figures/feature_binding_relationships.png)
 
@@ -97,7 +97,7 @@ Although hyperparameter optimization improved random forest performance, it rema
 
 ## Conclusion
 
-Among the models evaluated, unregularized feature-engineered logistic regression provided the highest observed validation ROC-AUC. Incorporating a single biologically motivated nonlinear feature improved classification and ranking performance without introducing substantial model complexity.
+Among the models evaluated, unregularized feature-engineered logistic regression provided the highest observed validation ROC-AUC. Incorporating a nonlinear feature that captures a known relationship in the simulated data improved classification and ranking performance without introducing substantial model complexity.
 
 This project demonstrates the importance of exploratory data analysis, feature engineering, cross-validation and systematic model comparison before selecting more complex machine learning algorithms.
 
