@@ -161,7 +161,7 @@ loss_train = metrics.log_loss(y_train, p_train)
 print("Train BCE is", loss_train)
 
 y_train_mean = np.mean(y_train)
-null_train = np.full((1600,),y_train_mean)
+null_train = np.full((len(y_train),),y_train_mean)
 null_train_loss = metrics.log_loss(y_train, null_train)
 print("Null train model BCE is ",null_train_loss)
 
@@ -169,7 +169,7 @@ print("Null train model BCE is ",null_train_loss)
 p_test = model.predict_proba(X_test_scaled)[:,1]
 loss_test = metrics.log_loss(y_test, p_test)
 print("Test BCE is", loss_test)
-null_test = np.full((400,),y_train_mean)
+null_test = np.full((len(y_test),),y_train_mean)
 null_test_loss = metrics.log_loss(y_test, null_test)
 print("Null test model BCE is ",null_test_loss)
 
